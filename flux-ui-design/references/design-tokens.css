@@ -1,0 +1,296 @@
+/* ==========================================================================
+   F.LUX UI Design Tokens（flux-ui-design）
+   - 浅色主题：:root
+   - 暗黑主题：[data-theme="dark"]
+   - 可直接复制到任意项目；建议配合 references/patterns.md 使用
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 基础色板 */
+  --paper: #f9f3fb;
+  --bg-1: #f9f3fb;
+  --bg-2: #f2e9f9;
+  --ink: #3b2a38;
+  --ink-2: #655265;
+  --muted: #82707f;
+  --accent: #a538c2;
+  --accent-strong: #7c2fa8;
+  --accent-deep: #5e1f8e;
+  --accent-weak: #f6e9f8;
+  --soft: #f274c8;
+  --line: #eed6ef;
+  --line-2: rgba(124, 47, 168, .16);
+  --line-soft: rgba(124, 47, 168, .10);
+  --card: #fffbfe;
+  --good: #3f7d5a;
+  --bad: #c62828;
+  --warn: #b7791f;
+  --good-bg: rgba(63, 125, 90, .12);
+  --bad-bg: rgba(198, 40, 40, .09);
+  --warn-bg: rgba(183, 121, 31, .13);
+  --info-bg: rgba(165, 56, 194, .09);
+
+  /* 渐变与光晕 */
+  --accent-grad: linear-gradient(135deg, #a538c2 0%, #7c2fa8 100%);
+  --brand-grad: linear-gradient(120deg, #8e2fbb 0%, #bb45b5 55%, #e26cb4 100%);
+  --bg-glow-a: rgba(242, 116, 200, .16);
+  --bg-glow-b: rgba(165, 56, 194, .13);
+  --blob-a: rgba(242, 116, 200, .46);
+  --blob-b: rgba(165, 56, 194, .38);
+  --blob-c: rgba(124, 47, 168, .26);
+
+  /* 毛玻璃 */
+  --glass: rgba(255, 255, 255, .54);
+  --glass-2: rgba(255, 255, 255, .70);
+  --glass-3: rgba(255, 255, 255, .86);
+  --glass-border: rgba(255, 255, 255, .78);
+  --glass-edge: rgba(124, 47, 168, .12);
+  --glass-hi: rgba(255, 255, 255, .95);
+  --side-bg: rgba(255, 255, 255, .50);
+  --overlay: rgba(59, 42, 56, .26);
+  --ghost-bg: rgba(249, 243, 251, .86);
+
+  /* 阴影与辅助 */
+  --shadow: 0 30px 70px -34px rgba(94, 31, 142, .34), 0 2px 10px rgba(94, 31, 142, .05);
+  --shadow-soft: 0 18px 44px -28px rgba(94, 31, 142, .35), 0 1px 2px rgba(94, 31, 142, .04);
+  --shadow-lift: 0 34px 80px -32px rgba(94, 31, 142, .42);
+  --grid-line: rgba(124, 47, 168, .075);
+  --spot: rgba(165, 56, 194, .16);
+  --track: rgba(124, 47, 168, .10);
+  --ring-track: rgba(124, 47, 168, .12);
+  --hairline: rgba(124, 47, 168, .13);
+  --white: #ffffff;
+
+  /* 圆角、字体、缓动 */
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --font: "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #100d18;
+  --bg-1: #14101d;
+  --bg-2: #0d0a14;
+  --ink: #f2ecf6;
+  --ink-2: #c9bed4;
+  --muted: #9c90ac;
+  --accent: #cf7bf5;
+  --accent-strong: #b45ae3;
+  --accent-deep: #8a2fbe;
+  --accent-weak: #2b1e3d;
+  --soft: #f27bcb;
+  --line: #332a42;
+  --line-2: rgba(207, 123, 245, .20);
+  --line-soft: rgba(207, 123, 245, .10);
+  --card: #1a1525;
+  --good: #7fe0a8;
+  --bad: #ff8b8b;
+  --warn: #f3bb6b;
+  --good-bg: rgba(127, 224, 168, .12);
+  --bad-bg: rgba(255, 139, 139, .12);
+  --warn-bg: rgba(243, 187, 107, .12);
+  --info-bg: rgba(207, 123, 245, .12);
+
+  --accent-grad: linear-gradient(135deg, #b84fe0 0%, #8a2fbe 100%);
+  --brand-grad: linear-gradient(120deg, #b84fe0 0%, #e26cb4 60%, #ff9ed2 100%);
+  --bg-glow-a: rgba(242, 123, 203, .16);
+  --bg-glow-b: rgba(165, 56, 194, .22);
+  --blob-a: rgba(242, 123, 203, .30);
+  --blob-b: rgba(165, 56, 194, .38);
+  --blob-c: rgba(124, 47, 168, .42);
+
+  --glass: rgba(26, 21, 37, .56);
+  --glass-2: rgba(30, 24, 44, .72);
+  --glass-3: rgba(34, 27, 50, .86);
+  --glass-border: rgba(255, 255, 255, .10);
+  --glass-edge: rgba(207, 123, 245, .18);
+  --glass-hi: rgba(255, 255, 255, .13);
+  --side-bg: rgba(22, 17, 32, .56);
+  --overlay: rgba(5, 3, 10, .56);
+  --ghost-bg: rgba(16, 13, 24, .86);
+
+  --shadow: 0 34px 80px -34px rgba(0, 0, 0, .78), 0 0 0 1px rgba(255, 255, 255, .02);
+  --shadow-soft: 0 20px 50px -30px rgba(0, 0, 0, .72);
+  --shadow-lift: 0 40px 90px -34px rgba(0, 0, 0, .85);
+  --grid-line: rgba(207, 123, 245, .075);
+  --spot: rgba(207, 123, 245, .16);
+  --track: rgba(207, 123, 245, .12);
+  --ring-track: rgba(207, 123, 245, .15);
+  --hairline: rgba(207, 123, 245, .14);
+  --white: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   基础与通用工具类
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--accent-strong); }
+::selection { background: var(--accent-weak); color: var(--accent-deep); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.grad-text {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.glass-strong {
+  background: var(--glass-2);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+
+.card {
+  background: var(--glass-2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.card-soft {
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 650;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .18s var(--ease), box-shadow .22s var(--ease), background-color .22s var(--ease), border-color .22s var(--ease), opacity .18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(.975); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 14px 28px -14px rgba(94, 31, 142, .65), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(255, 255, 255, .32); }
+
+.btn-ghost {
+  background: var(--glass);
+  color: var(--ink);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--glass-2); transform: translateY(-1px); }
+
+.btn-danger { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-bg); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  color: var(--ink-2);
+}
+.pill.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
+.pill.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+.pill.accent { background: var(--accent-weak); color: var(--accent-strong); border-color: transparent; }
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--glass);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+}
+.input::placeholder { color: var(--muted); opacity: .8; }
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-weak); }
+
+/* 常见 keyframes（与 golden-demo.html 一致） */
+@keyframes blobDrift { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(24px, -18px, 0) scale(1.06); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes ghostOut { from { opacity: 1; transform: translateY(0); filter: blur(0); } to { opacity: 0; transform: translateY(-10px); filter: blur(4px); } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes drawerIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rippleOut { from { opacity: .55; transform: scale(0); } to { opacity: 0; transform: scale(1); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinAng { to { --ang: 360deg; } }
+@keyframes flowBar { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes checkIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes themeFlash { from { opacity: .35; } to { opacity: 0; } }
+
+/* 无障碍：尊重系统减少动画 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

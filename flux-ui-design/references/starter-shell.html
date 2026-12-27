@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flux-ui-design · Starter Shell</title>
+<link rel="stylesheet" href="./design-tokens.css">
+<style>
+  /* ===== Starter Shell：复制本页作为新项目起点 ===== */
+  body { overflow-x: hidden; }
+  .aurora-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, var(--bg-1), var(--bg-2)); }
+  .aurora-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 68px 68px;
+    -webkit-mask-image: radial-gradient(circle at 50% 16%, #000 0%, transparent 74%);
+    mask-image: radial-gradient(circle at 50% 16%, #000 0%, transparent 74%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(76px); animation: blobDrift 16s var(--ease) infinite alternate; }
+  .blob-a { width: 540px; height: 540px; background: var(--blob-a); top: -180px; left: -140px; }
+  .blob-b { width: 480px; height: 480px; background: var(--blob-b); top: 80px; right: -160px; animation-delay: -6s; }
+  .blob-c { width: 440px; height: 440px; background: var(--blob-c); bottom: -180px; left: 30%; animation-delay: -11s; }
+
+  .shell { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+  .side { position: sticky; top: 18px; align-self: start; height: calc(100vh - 36px); margin: 18px 0 18px 18px; border-radius: var(--radius-lg); padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; background: var(--accent-grad); box-shadow: 0 12px 24px -12px rgba(94,31,142,.7); }
+  .brand b { display: block; font-size: 17px; letter-spacing: -.02em; }
+  .brand small { display: block; font-size: 10px; letter-spacing: .14em; color: var(--muted); }
+  .side-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--muted); margin: 6px 8px 2px; }
+  .side-nav { display: flex; flex-direction: column; gap: 4px; }
+  .side-nav a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 14px; transition: background-color .2s var(--ease), color .2s var(--ease); }
+  .side-nav a:hover { background: var(--glass); color: var(--ink); }
+  .side-nav a.active { color: var(--accent-strong); background: var(--accent-weak); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .side-foot { margin-top: auto; padding: 12px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--hairline); font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+  .side-user { display: flex; align-items: center; gap: 10px; padding: 8px 6px 0; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; background: var(--accent-grad); flex: 0 0 34px; }
+
+  .main { padding: 18px 28px 48px; min-width: 0; }
+  .topbar { position: sticky; top: 18px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px 9px 20px; border-radius: 999px; }
+  .crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hairline); background: var(--glass); display: grid; place-items: center; cursor: pointer; font-size: 15px; transition: transform .18s var(--ease), background-color .2s; }
+  .icon-btn:hover { transform: translateY(-1px); background: var(--glass-2); }
+  .btn { position: relative; overflow: hidden; }
+  .btn-sm { min-height: 36px; padding: 0 15px; font-size: 13px; }
+
+  .canvas { max-width: 1220px; margin: 0 auto; padding-top: 22px; }
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .hero h1 { margin: 6px 0 4px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -.045em; font-weight: 800; }
+  .hero p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  .guide { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 14px 12px 20px; border-radius: 999px; }
+  .guide-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex-wrap: wrap; }
+  .guide-main b { font-size: 14px; }
+  .guide-main .muted { color: var(--muted); font-size: 13px; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 260px; gap: 16px; margin-top: 20px; align-items: start; }
+  .project { padding: 20px; border-radius: var(--radius-lg); position: relative; overflow: hidden; cursor: pointer; }
+  .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .project-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 18px; color: #fff; background: var(--accent-grad); box-shadow: 0 14px 26px -14px rgba(94,31,142,.65); }
+  .project h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.02em; }
+  .project p { margin: 0; font-size: 13px; color: var(--ink-2); min-height: 40px; }
+  .project-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .project-foot b { color: var(--accent-strong); }
+  .side-stats { display: flex; flex-direction: column; gap: 12px; }
+  .stat { padding: 16px 18px; border-radius: var(--radius); }
+  .stat small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .stat b { display: block; font-size: 28px; letter-spacing: -.04em; line-height: 1.1; }
+  .stat span { font-size: 12px; color: var(--ink-2); }
+
+  .steps { margin-top: 22px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; list-style: none; padding: 12px 14px; border-radius: var(--radius-lg); }
+  .steps li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; color: var(--muted); position: relative; overflow: hidden; }
+  .steps li b { display: block; font-size: 13px; color: var(--ink-2); }
+  .steps li small { font-size: 11px; color: var(--muted); }
+  .steps .dot { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--track); color: var(--muted); }
+  .steps li.done .dot { background: var(--accent-grad); color: #fff; }
+  .steps li.current { background: var(--accent-weak); }
+  .steps li.current b { color: var(--accent-strong); }
+  .steps li.current .dot { background: var(--accent-grad); color: #fff; box-shadow: 0 0 0 4px var(--accent-weak); }
+  .steps li::after { content: ""; position: absolute; left: 44px; right: 8px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--track); opacity: .55; }
+  .steps li.done::after, .steps li.current::after { background: linear-gradient(90deg, var(--accent), var(--soft), var(--accent)); background-size: 200% 100%; animation: flowBar 3s linear infinite; }
+
+  /* 演示：流程视图与切换 */
+  .view { max-width: 1100px; margin: 0 auto; padding-top: 22px; }
+  .view[hidden] { display: none; }
+  .view-enter { animation: riseIn .42s var(--ease-out) both; }
+  .view-enter > * { animation: riseIn .45s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  .view-leave { animation: ghostOut .22s var(--ease) both; pointer-events: none; }
+  .question-card { padding: 32px 36px; border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+  .question-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(560px circle at 92% 0%, var(--accent-weak), transparent 68%); pointer-events: none; }
+  .q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: relative; }
+  .question-card h2 { position: relative; font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -.035em; margin: 10px 0 6px; }
+  .question-card .lead { position: relative; margin: 0 0 18px; color: var(--ink-2); font-size: 14px; }
+  .option { position: relative; width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 18px; margin-top: 10px; border-radius: var(--radius); border: 1px solid var(--hairline); background: var(--glass); cursor: pointer; font-weight: 600; font-size: 15px; text-align: left; transition: transform .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease); }
+  .option:hover { transform: translateX(3px); border-color: var(--accent); background: var(--glass-2); }
+  .option.selected { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--brand-grad) border-box; border: 1px solid transparent; }
+  .option .key { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-weak); color: var(--accent-strong); font-weight: 700; flex: 0 0 30px; }
+  .option .mark { margin-left: auto; color: var(--accent-strong); opacity: 0; transition: opacity .2s; }
+  .option.selected .mark { opacity: 1; }
+  .action-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 14px 12px 20px; border-radius: 999px; }
+  .action-bar .hint { font-size: 13px; color: var(--ink-2); }
+  .action-bar .actions { display: flex; gap: 10px; align-items: center; }
+  .toast { position: fixed; left: 50%; bottom: 28px; z-index: 90; transform: translateX(-50%); padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; box-shadow: var(--shadow); animation: toastIn .28s var(--ease-out) both; }
+  .ripple-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: rgba(255,255,255,.55); pointer-events: none; animation: rippleOut .55s var(--ease-out) forwards; }
+  .spotlight::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%); transition: opacity .25s var(--ease); }
+  .spotlight:hover::after { opacity: 1; }
+
+  @media (max-width: 1180px) { .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .side-stats { grid-column: 1 / -1; flex-direction: row; } .side-stats .stat { flex: 1; } }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .main { padding: 14px 14px 36px; }
+    .topbar { top: 10px; padding-left: 16px; }
+    .steps { overflow-x: auto; grid-template-columns: repeat(5, minmax(150px, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .side-stats { flex-direction: column; }
+    .hero h1 { font-size: 34px; }
+    .question-card { padding: 22px 18px; }
+    .guide { border-radius: var(--radius); }
+  }
+</style>
+</head>
+<body>
+<div class="aurora-bg" aria-hidden="true">
+  <i class="blob blob-a"></i><i class="blob blob-b"></i><i class="blob blob-c"></i>
+</div>
+
+<div class="shell">
+  <aside class="side glass" aria-label="侧栏">
+    <div class="brand">
+      <span class="brand-mark">⚡</span>
+      <div><b>flux-pm</b><small>TEAM WORKSPACE</small></div>
+    </div>
+    <div class="side-label">工作台</div>
+    <nav class="side-nav">
+      <a href="#" class="active"><span>◫</span>我的项目</a>
+      <a href="#" id="navFlow"><span>✦</span>下一步</a>
+    </nav>
+    <div class="side-label">我的项目</div>
+    <nav class="side-nav">
+      <a href="#"><span>门</span>门店语音提醒</a>
+      <a href="#"><span>选</span>门店推荐选品</a>
+    </nav>
+    <div class="side-foot"><b>五步主线</b><br>写想法 → 理清需求 → 确认计划 → 等待开发 → 验收结果</div>
+    <div class="side-user">
+      <span class="avatar">王</span>
+      <div><b style="font-size:13px">王伟豪</b><br><small style="color:var(--muted);font-size:11px">负责人</small></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar glass">
+      <div class="crumb">我的项目</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="切换明暗主题">☾</button>
+        <button class="btn btn-ghost btn-sm" id="homeBtn">回到工作台</button>
+        <button class="btn btn-primary btn-sm" id="newBtn">＋ 新建项目</button>
+      </div>
+    </header>
+
+    <!-- 首页视图 -->
+    <div id="viewHome">
+      <div class="canvas">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">工作台 · WORKSPACE</div>
+            <h1>你好，王伟豪<span style="color: var(--accent)">。</span></h1>
+            <p>从一个想法开始，或者接着上一步继续。现在有 4 件事在等你处理。</p>
+          </div>
+        </div>
+
+        <div class="guide glass-strong">
+          <div class="guide-main">
+            <span class="pill accent">● 推荐下一步</span>
+            <b>第 2 步 / 共 5 步</b>
+            <span class="muted">回答 3 个问题，让 AI 理清需求</span>
+          </div>
+          <div class="actions" style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary btn-sm spotlight" id="continueBtn">继续体验 →</button>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="project card card-gradient spotlight" data-toast="打开「门店语音提醒」">
+            <div class="project-top">
+              <span class="project-icon">门</span>
+              <span class="pill warn">有 1 个想法等你确认</span>
+            </div>
+            <h3>门店语音提醒</h3>
+            <p>门店提交需求后，后台自动语音播报提醒</p>
+            <div class="project-foot"><span>我的角色：负责人 · 成员 3 人</span><b>进入项目 →</b></div>
+          </article>
+
+          <article class="project card card-gradient spotlight" data-toast="打开「门店推荐选品」">
+            <div class="project-top">
+              <span class="project-icon">选</span>
+              <span class="pill accent">已上线</span>
+            </div>
+            <h3>门店推荐选品</h3>
+            <p>按门店货盘和诊断结果生成推荐清单</p>
+            <div class="project-foot"><span>我的角色：成员 · 成员 2 人</span><b>进入项目 →</b></div>
+          </article>
+
+          <div class="side-stats">
+            <div class="stat card-soft"><small>待你处理</small><b>4</b><span>等你确认想法或验收任务</span></div>
+            <div class="stat card-soft"><small>AI 正在做</small><b>2</b><span>完成后会自动带你去验收</span></div>
+            <button class="btn btn-primary btn-sm spotlight" id="newBtn2">＋ 新建项目 <span style="opacity:.75">→</span></button>
+          </div>
+        </div>
+
+        <ol class="steps glass" aria-label="五步主线">
+          <li class="done"><span class="dot">✓</span><div><b>写想法</b><small>一句话就够</small></div></li>
+          <li class="current"><span class="dot">2</span><div><b>理清需求</b><small>AI 追问 + 需求卡</small></div></li>
+          <li><span class="dot">3</span><div><b>确认计划</b><small>阶段与开始开发</small></div></li>
+          <li><span class="dot">4</span><div><b>等待开发</b><small>进度自动刷新</small></div></li>
+          <li><span class="dot">5</span><div><b>验收结果</b><small>接受或退回</small></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 流程视图：AI 追问一题一屏 -->
+    <section id="viewFlow" class="view" hidden>
+      <div class="guide glass-strong" style="margin-bottom:16px">
+        <div class="guide-main">
+          <span class="pill accent">● 推荐路线</span>
+          <b>第 2 步 / 共 5 步</b>
+          <span class="muted">下一步：回答问题，生成需求卡</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="backBtn">← 回到工作台</button>
+      </div>
+      <article class="question-card card spotlight">
+        <div class="q-top">
+          <span class="eyebrow">第 2 步 · 理清需求</span>
+          <span class="pill accent">第 1 / 3 题</span>
+        </div>
+        <h2>提醒谁？</h2>
+        <p class="lead">选一个最接近你想法的答案，选完会自动进入下一题。</p>
+        <button class="option" data-answer="后台所有处理人"><span class="key">A</span>后台所有处理人<span class="mark">✓</span></button>
+        <button class="option" data-answer="指定负责人"><span class="key">B</span>指定负责人<span class="mark">✓</span></button>
+        <button class="option" data-answer="仅当前在线的人"><span class="key">C</span>仅当前在线的人<span class="mark">✓</span></button>
+      </article>
+      <div class="action-bar glass-strong">
+        <span class="hint" id="flowHint">选完后会自动进入下一题，你也可以回上一步。</span>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" id="prevBtn">上一题</button>
+          <button class="btn btn-primary btn-sm" id="nextBtn" disabled>继续 →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  // 1) 主题切换（记忆 + View Transition 可选）
+  const root = document.documentElement;
+  const saved = localStorage.getItem('flux.theme');
+  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  const themeBtn = document.getElementById('themeBtn');
+  function syncThemeIcon() { themeBtn.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; }
+  syncThemeIcon();
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => { root.dataset.theme = next; localStorage.setItem('flux.theme', next); syncThemeIcon(); };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+    else apply();
+  });
+
+  // 2) 波纹 + 聚光
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn');
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const dot = document.createElement('i');
+    dot.className = 'ripple-dot';
+    dot.style.left = (e.clientX - r.left) + 'px';
+    dot.style.top = (e.clientY - r.top) + 'px';
+    btn.appendChild(dot);
+    dot.addEventListener('animationend', () => dot.remove());
+  });
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('.spotlight');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+
+  // 3) 轻提示
+  let toastTimer;
+  function toast(text) {
+    let el = document.querySelector('.toast');
+    if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+    el.textContent = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.remove(), 2200);
+  }
+  document.querySelectorAll('[data-toast]').forEach((card) => {
+    card.addEventListener('click', () => toast(card.dataset.toast));
+  });
+  document.getElementById('newBtn').addEventListener('click', () => toast('新建项目向导（示例）'));
+  document.getElementById('newBtn2').addEventListener('click', () => toast('新建项目向导（示例）'));
+
+  // 4) 首页 ↔ 流程视图：渐进切换（旧视图 ghostOut，新视图子元素 stagger 入场）
+  const viewHome = document.getElementById('viewHome');
+  const viewFlow = document.getElementById('viewFlow');
+  function swapTo(show, hide) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hide.hidden = true; show.hidden = false;
+      show.classList.add('view-enter');
+      return;
+    }
+    hide.classList.add('view-leave');
+    setTimeout(() => {
+      hide.hidden = true; hide.classList.remove('view-leave');
+      show.hidden = false;
+      show.classList.remove('view-enter');
+      void show.offsetWidth;
+      const wrap = show.querySelector('.view-enter, .question-card') ? show : show;
+      const items = show.querySelectorAll('.guide, .question-card, .action-bar');
+      items.forEach((el, i) => { el.style.setProperty('--i', i); el.classList.add('view-enter'); });
+      setTimeout(() => items.forEach((el) => el.classList.remove('view-enter')), 900);
+    }, 200);
+  }
+  document.getElementById('continueBtn').addEventListener('click', () => swapTo(viewFlow, viewHome));
+  document.getElementById('navFlow').addEventListener('click', (e) => { e.preventDefault(); swapTo(viewFlow, viewHome); });
+  function goHome(e) { if (e) e.preventDefault(); if (!viewFlow.hidden) swapTo(viewHome, viewFlow); }
+  document.getElementById('backBtn').addEventListener('click', goHome);
+  document.getElementById('homeBtn').addEventListener('click', goHome);
+
+  // 5) 单题选项与按钮状态
+  const nextBtn = document.getElementById('nextBtn');
+  const hint = document.getElementById('flowHint');
+  document.querySelectorAll('.option').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.option').forEach((o) => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      nextBtn.disabled = false;
+      hint.textContent = `已选择「${opt.dataset.answer}」，点「继续」进入下一题。`;
+    });
+  });
+  nextBtn.addEventListener('click', () => toast('已记录答案，进入下一题（示例）'));
+  document.getElementById('prevBtn').addEventListener('click', () => toast('回到上一题（示例）'));
+</script>
+</body>
+</html>
