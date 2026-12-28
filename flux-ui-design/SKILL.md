@@ -8,7 +8,7 @@ license: "F.LUX 内部可复用前端设计规范，可用于 F.LUX 各项目；
 
 一套经过真实项目确认的高级感前端设计语言：**紫/梅子色系 + 毛玻璃透明层次 + 大版落地页排版 + bento 布局 + 渐进式动效 + 明暗双主题 + 线性流程引导**。
 
-> 核心体验来自 `flux-pm v2` 的已确认 Demo；完整可运行基准见 [`references/golden-demo.html`](references/golden-demo.html)（单文件离线可开，含登录、工作台、5 步主线、暗黑/浅色主题、全部动效）。
+> 核心体验来自 `flux-pm v2` 的已确认 Demo；完整可运行基准见 [`references/golden-demo.html`](references/golden-demo.html)（单文件离线可开，含登录、工作台、5 步主线、暗黑/浅色主题、全部动效）。也可以直接在线打开同一个 Demo：https://lengzhiboqin.github.io/flux-pm/prototype/v2-demo/
 
 ## 什么时候用
 
